@@ -46,7 +46,69 @@
     el.style.setProperty("--my", ((e.clientY - r.top) / r.height * 100) + "%");
   }, { passive: true });
 
-  // ---------- 即时搜索 ----------
+  // ---------- 导航栏搜索（玻璃条变形为搜索框） ----------
+  const nav = document.getElementById("nav");
+  const searchBtn = document.getElementById("searchBtn");
+  const navInput = document.getElementById("navSearchInput");
+  const navResults = document.getElementById("navResults");
+  if (nav && searchBtn && navInput && navResults) {
+    const escHtml = (s) => s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+    let timer, ctrl, sel = -1;
+    const close = () => {
+      nav.classList.remove("searching");
+      navResults.hidden = true;
+      navResults.innerHTML = "";
+      navInput.value = "";
+      sel = -1;
+    };
+    searchBtn.addEventListener("click", () => {
+      if (nav.classList.contains("searching")) { close(); return; }
+      nav.classList.add("searching");
+      navInput.focus();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") close();
+      if (e.key === "/" && !nav.classList.contains("searching") &&
+          !/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName)) {
+        e.preventDefault();
+        nav.classList.add("searching");
+        navInput.focus();
+      }
+    });
+    navInput.addEventListener("keydown", (e) => {
+      const items = [...navResults.querySelectorAll("a")];
+      if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+        e.preventDefault();
+        if (!items.length) return;
+        sel = (sel + (e.key === "ArrowDown" ? 1 : -1) + items.length) % items.length;
+        items.forEach((a, i) => a.classList.toggle("sel", i === sel));
+      } else if (e.key === "Enter" && sel >= 0 && items[sel]) {
+        e.preventDefault();
+        location.href = items[sel].href;
+      }
+    });
+    navInput.addEventListener("input", () => {
+      clearTimeout(timer);
+      sel = -1;
+      timer = setTimeout(async () => {
+        const q = navInput.value.trim();
+        if (!q) { navResults.hidden = true; navResults.innerHTML = ""; return; }
+        ctrl?.abort();
+        ctrl = new AbortController();
+        try {
+          const res = await fetch("/api/search?q=" + encodeURIComponent(q), { signal: ctrl.signal });
+          const items = await res.json();
+          navResults.innerHTML = items.length
+            ? items.slice(0, 8).map(p => `
+              <a href="/blog/${encodeURIComponent(p.Slug)}"><b>${escHtml(p.Title)}</b><p>${escHtml(p.Summary)}</p></a>`).join("")
+            : `<div class="empty">没有找到「${escHtml(q)}」相关的内容</div>`;
+          navResults.hidden = false;
+        } catch { /* 已被新输入取消 */ }
+      }, 180);
+    });
+  }
+
+  // ---------- 搜索页即时搜索（无 JS 时仍可表单提交） ----------
   const input = document.getElementById("searchInput");
   const box = document.getElementById("searchResults");
   if (input && box) {

@@ -1,27 +1,38 @@
 {{define "content"}}
 {{/* ====== 个人信息均为可公开内容；学术指标更新于 2026-06，可按需修改 ====== */}}
 
-<section class="hero">
-  <div class="avatar reveal"><span>ZL</span></div>
-  <h1 class="reveal d1">李振业 <em class="grad">Zhenye Li</em></h1>
-  <p class="tagline reveal d2">算法工程师 · 工学博士</p>
-  <p class="sub reveal d3">深度学习 / 计算机视觉 / 高光谱成像 / 无损检测<br>江苏 · 扬州</p>
-  <div class="cta reveal d4">
-    <a class="btn primary" href="https://github.com/Karllzy" target="_blank" rel="noopener">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5A11.5 11.5 0 0 0 .5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.55v-2.17c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.72-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.59.23 2.76.11 3.05.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.26 5.66.41.36.78 1.05.78 2.12v3.14c0 .3.2.66.8.55A11.5 11.5 0 0 0 23.5 12 11.5 11.5 0 0 0 12 .5Z"/></svg>
-      GitHub
-    </a>
-    <a class="btn" href="https://scholar.google.com/citations?user=3m3cnJkAAAAJ" target="_blank" rel="noopener">Google Scholar</a>
-    <a class="btn" href="mailto:zhenye@njfu.edu.cn">联系我</a>
+<section class="hero2">
+  <div class="hero-left">
+    <p class="eyebrow reveal in">算法工程师 · 工学博士 · 江苏扬州</p>
+    <h1 class="reveal in d1">李振业<span class="en grad">Zhenye Li</span></h1>
+    <p class="lead reveal in d2">把深度学习和高光谱成像做成产线上真正运转的设备。<br>
+      研究方向：计算机视觉 / 无损检测 / 高光谱与近红外成像 / 模型轻量化部署。</p>
+    <div class="cta left reveal in d3">
+      <a class="btn primary" href="https://github.com/Karllzy" target="_blank" rel="noopener">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5A11.5 11.5 0 0 0 .5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.55v-2.17c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.72-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.59.23 2.76.11 3.05.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.26 5.66.41.36.78 1.05.78 2.12v3.14c0 .3.2.66.8.55A11.5 11.5 0 0 0 23.5 12 11.5 11.5 0 0 0 12 .5Z"/></svg>
+        GitHub
+      </a>
+      <a class="btn" href="https://scholar.google.com/citations?user=3m3cnJkAAAAJ" target="_blank" rel="noopener">Google Scholar</a>
+      <a class="btn" href="mailto:zhenye@njfu.edu.cn">联系我</a>
+    </div>
+    <div class="ministats reveal in d4">
+      <div class="mstat"><b class="count" data-n="651">0</b><i>+</i><span>论文引用</span></div>
+      <div class="mstat"><b class="count" data-n="14">0</b><span>h-index</span></div>
+      <div class="mstat"><b class="count" data-n="16">0</b><span>i10-index</span></div>
+      <div class="mstat"><b class="count" data-n="12">0</b><span>授权专利</span></div>
+    </div>
   </div>
-  <div class="scrollhint reveal d5"><span></span></div>
-</section>
 
-<section class="stats reveal">
-  <div class="glass stat tilt"><b class="count" data-n="651">0</b><i>+</i><span>论文引用</span></div>
-  <div class="glass stat tilt"><b class="count" data-n="14">0</b><span>h-index</span></div>
-  <div class="glass stat tilt"><b class="count" data-n="16">0</b><span>i10-index</span></div>
-  <div class="glass stat tilt"><b class="count" data-n="12">0</b><span>授权专利</span></div>
+  <aside class="glass workcard reveal in d2">
+    <h3>代表工作</h3>
+    {{range .Data.Posts}}
+    <a class="workrow" href="/blog/{{.Slug}}">
+      {{if .Cover}}<span class="wthumb" style="background-image:url('{{.Cover}}')"></span>{{else}}<span class="wthumb plain"></span>{{end}}
+      <span class="wtext"><b>{{.Title}}</b><time>{{.PublishedAt}}</time></span>
+    </a>
+    {{end}}
+    <a class="workmore" href="/blog">全部文章 →</a>
+  </aside>
 </section>
 
 <section class="sect">
@@ -30,29 +41,49 @@
     <p>我是李振业，工学博士，本科毕业于南京林业大学自动化专业，博士同样毕业于南京林业大学（机械工程，2025 年 6 月）。
     博士期间的研究方向是<strong>深度学习与近红外/高光谱成像在农产品无损检测中的应用</strong>，
     目前在工业界从事计算机视觉与算法工程工作。</p>
-    <p>工作之外，我喜欢折腾自托管服务和硬件：NAS、反向代理、私有云盘、相册和邮件服务器都自己搭过一遍。
-    这个网站也是我用 Go 写的一个单二进制小引擎驱动的。</p>
+    <p>博士期间的几个项目——棉花地膜分选、糖果质检、木皮缺陷检测、烟梗杂质分选——都从算法一路做到了产线设备，
+    有的还卖到了海外。工作之外，我喜欢折腾自托管服务和硬件，这个网站就是我用 Go 写的单二进制小引擎驱动的。</p>
   </div>
 </section>
 
 <section class="sect">
   <h2 class="reveal">研究方向 <span class="grad">Research</span></h2>
   <div class="grid4">
-    <div class="glass tile tilt reveal">
-      <div class="ticon">🧠</div><h3>深度学习</h3>
-      <p>目标检测、小样本学习、长尾分布、模型泛化与轻量化部署。</p>
+    <div class="glass tile reveal">
+      <div class="ticon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 2 7l10 5 10-5-10-5Z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg></div>
+      <h3>深度学习</h3>
+      <p>目标检测、小样本学习、长尾分布、神经架构搜索与模型泛化。</p>
+      <div class="rlinks">
+        <a href="/blog/wood-defect-detection">项目 · 木皮缺陷检测</a>
+        <a href="https://www.mdpi.com/1424-8220/20/16/4398" target="_blank" rel="noopener">论文 · NAS + Mask R-CNN ↗</a>
+      </div>
     </div>
-    <div class="glass tile tilt reveal d1">
-      <div class="ticon">🌈</div><h3>高光谱 / 近红外成像</h3>
-      <p>光谱图像分析与多模态信息融合，让机器看见肉眼看不见的差异。</p>
+    <div class="glass tile reveal d1">
+      <div class="ticon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12c2-5 4-7 6-7s3 3 4 7 2 7 4 7 4-2 6-7"/><path d="M2 17h20" opacity=".35"/><path d="M2 7h20" opacity=".35"/></svg></div>
+      <h3>高光谱 / 近红外成像</h3>
+      <p>光谱图像分析与多模态融合，让机器看见肉眼看不见的差异。</p>
+      <div class="rlinks">
+        <a href="/blog/cotton-impurity-detection">项目 · 棉花地膜分选</a>
+        <a href="https://ieeexplore.ieee.org/document/9094372/" target="_blank" rel="noopener">论文 · IEEE Access ↗</a>
+      </div>
     </div>
-    <div class="glass tile tilt reveal d2">
-      <div class="ticon">🔍</div><h3>无损检测</h3>
+    <div class="glass tile reveal d2">
+      <div class="ticon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4-4"/><path d="M8 11h6M11 8v6" opacity=".5"/></svg></div>
+      <h3>无损检测</h3>
       <p>农产品与工业品的缺陷检测、杂质分选与在线实时质量评估。</p>
+      <div class="rlinks">
+        <a href="/blog/candy-quality-inspection">项目 · 糖果质检机</a>
+        <a href="https://scholar.google.com/citations?user=3m3cnJkAAAAJ" target="_blank" rel="noopener">论文 · 无损检测综述 ↗</a>
+      </div>
     </div>
-    <div class="glass tile tilt reveal d3">
-      <div class="ticon">⚙️</div><h3>工程落地</h3>
+    <div class="glass tile reveal d3">
+      <div class="ticon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="5" width="14" height="14" rx="2"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/></svg></div>
+      <h3>工程落地</h3>
       <p>边缘端推理、嵌入式部署，把论文里的模型变成产线上的设备。</p>
+      <div class="rlinks">
+        <a href="/blog/tobacco-impurity-sorting">项目 · 烟梗杂质分选</a>
+        <a href="/blog/candy-quality-inspection">项目 · 出海的质检机</a>
+      </div>
     </div>
   </div>
 </section>
@@ -60,30 +91,30 @@
 <section class="sect">
   <h2 class="reveal">代表论文 <span class="grad">Publications</span></h2>
   <div class="pubs">
-    <a class="glass pub reveal" href="https://scholar.google.com/citations?user=3m3cnJkAAAAJ" target="_blank" rel="noopener">
+    <a class="glass pub reveal" href="https://www.mdpi.com/1424-8220/20/16/4398" target="_blank" rel="noopener">
       <span class="year">2020</span>
-      <span class="ptitle">Defect detection of industry wood veneer based on NAS and multi-channel mask R-CNN</span>
-      <span class="cite">144 citations</span>
+      <span class="ptitle">Defect detection of industry wood veneer based on NAS and multi-channel mask R-CNN<em>Sensors</em></span>
+      <span class="cite">144 引用</span>
     </a>
-    <a class="glass pub reveal d1" href="https://scholar.google.com/citations?user=3m3cnJkAAAAJ" target="_blank" rel="noopener">
+    <a class="glass pub reveal d1" href="https://ieeexplore.ieee.org/document/9094372/" target="_blank" rel="noopener">
       <span class="year">2020</span>
-      <span class="ptitle">Online sorting of the film on cotton based on deep learning and hyperspectral imaging</span>
-      <span class="cite">67 citations</span>
+      <span class="ptitle">Online sorting of the film on cotton based on deep learning and hyperspectral imaging<em>IEEE Access</em></span>
+      <span class="cite">67 引用</span>
     </a>
-    <a class="glass pub reveal d2" href="https://scholar.google.com/citations?user=3m3cnJkAAAAJ" target="_blank" rel="noopener">
+    <a class="glass pub reveal d2" href="https://www.mdpi.com/1996-1073/14/24/8498" target="_blank" rel="noopener">
       <span class="year">2021</span>
-      <span class="ptitle">Solar radiation prediction based on convolution neural network and long short-term memory</span>
-      <span class="cite">58 citations</span>
+      <span class="ptitle">Solar radiation prediction based on convolution neural network and long short-term memory<em>Energies</em></span>
+      <span class="cite">58 引用</span>
     </a>
     <a class="glass pub reveal d3" href="https://scholar.google.com/citations?user=3m3cnJkAAAAJ" target="_blank" rel="noopener">
       <span class="year">2024</span>
-      <span class="ptitle">Review of deep learning-based methods for non-destructive evaluation of agricultural products</span>
-      <span class="cite">50 citations</span>
+      <span class="ptitle">Review of deep learning-based methods for non-destructive evaluation of agricultural products<em>综述</em></span>
+      <span class="cite">50 引用</span>
     </a>
     <a class="glass pub reveal d4" href="https://scholar.google.com/citations?user=3m3cnJkAAAAJ" target="_blank" rel="noopener">
       <span class="year">2022</span>
-      <span class="ptitle">Apple-Net: A model based on improved YOLOv5 to detect the apple leaf diseases</span>
-      <span class="cite">49 citations</span>
+      <span class="ptitle">Apple-Net: A model based on improved YOLOv5 to detect the apple leaf diseases<em>YOLOv5 改进</em></span>
+      <span class="cite">49 引用</span>
     </a>
   </div>
   <p class="more reveal"><a href="https://scholar.google.com/citations?user=3m3cnJkAAAAJ" target="_blank" rel="noopener">在 Google Scholar 查看全部论文 →</a></p>
@@ -93,29 +124,10 @@
   <h2 class="reveal">经历 <span class="grad">Timeline</span></h2>
   <div class="timeline">
     <div class="titem reveal"><span class="tdot"></span><div class="glass tcard"><b>2025 — 至今</b><h3>算法工程师</h3><p>计算机视觉与光电算法的工程化落地。</p></div></div>
-    <div class="titem reveal d1"><span class="tdot"></span><div class="glass tcard"><b>2019 — 2025</b><h3>博士 · 机械工程</h3><p>南京林业大学。深度学习与近红外/高光谱成像在农产品无损检测中的应用。</p></div></div>
+    <div class="titem reveal d1"><span class="tdot"></span><div class="glass tcard"><b>2019 — 2025</b><h3>博士 · 机械工程</h3><p>南京林业大学。深度学习与近红外/高光谱成像在农产品无损检测中的应用。两次获博士研究生国家奖学金。</p></div></div>
     <div class="titem reveal d2"><span class="tdot"></span><div class="glass tcard"><b>2015 — 2019</b><h3>本科 · 自动化</h3><p>南京林业大学。省级机器人大赛一等奖、"挑战杯"全国特等奖等。</p></div></div>
   </div>
 </section>
-
-{{if .Data.Posts}}
-<section class="sect">
-  <h2 class="reveal">最近文章 <span class="grad">Writing</span></h2>
-  <div class="postgrid">
-    {{range .Data.Posts}}
-    <a class="glass pcard tilt reveal" href="/blog/{{.Slug}}">
-      {{if .Cover}}<div class="pcover" style="background-image:url('{{.Cover}}')"></div>{{end}}
-      <div class="pbody">
-        <time>{{.PublishedAt}}</time>
-        <h3>{{.Title}}</h3>
-        <p>{{.Summary}}</p>
-      </div>
-    </a>
-    {{end}}
-  </div>
-  <p class="more reveal"><a href="/blog">查看全部文章 →</a></p>
-</section>
-{{end}}
 
 <section class="sect contact">
   <div class="glass card center reveal">

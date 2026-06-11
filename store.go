@@ -186,7 +186,7 @@ func (s *Store) UpsertPost(p *Post) error {
 		p.PublishedAt = time.Now().Format("2006-01-02")
 	}
 	p.UpdatedAt = time.Now().Format("2006-01-02 15:04")
-	res, err := s.db.Exec(`INSERT INTO posts(slug,title,summary,tags,cover,body_md,body_html,visibility,published_at,updated_at)
+	_, err := s.db.Exec(`INSERT INTO posts(slug,title,summary,tags,cover,body_md,body_html,visibility,published_at,updated_at)
 		VALUES(?,?,?,?,?,?,?,?,?,?)
 		ON CONFLICT(slug) DO UPDATE SET title=excluded.title, summary=excluded.summary, tags=excluded.tags,
 			cover=excluded.cover, body_md=excluded.body_md, body_html=excluded.body_html,
@@ -195,16 +195,48 @@ func (s *Store) UpsertPost(p *Post) error {
 	if err != nil {
 		return err
 	}
-	if id, _ := res.LastInsertId(); id > 0 {
-		p.ID = id
-	}
-	if p.ID == 0 {
-		s.db.QueryRow(`SELECT id FROM posts WHERE slug=?`, p.Slug).Scan(&p.ID)
+	// 更新路径下 LastInsertId 不可靠，统一按 slug 取回 id
+	if err := s.db.QueryRow(`SELECT id FROM posts WHERE slug=?`, p.Slug).Scan(&p.ID); err != nil {
+		return err
 	}
 	s.db.Exec(`DELETE FROM posts_fts WHERE rowid=?`, p.ID)
 	_, err = s.db.Exec(`INSERT INTO posts_fts(rowid,title,summary,tags,body) VALUES(?,?,?,?,?)`,
 		p.ID, p.Title, p.Summary, p.Tags, stripHTML(p.BodyHTML))
 	return err
+}
+
+// ReindexFTS 重建全文索引（启动时调用，自愈历史不一致）
+func (s *Store) ReindexFTS() error {
+	if _, err := s.db.Exec(`DELETE FROM posts_fts`); err != nil {
+		return err
+	}
+	rows, err := s.db.Query(`SELECT id, title, summary, tags, body_html FROM posts`)
+	if err != nil {
+		return err
+	}
+	defer rows.Close()
+	type rec struct {
+		id                         int64
+		title, summary, tags, body string
+	}
+	var recs []rec
+	for rows.Next() {
+		var r rec
+		if err := rows.Scan(&r.id, &r.title, &r.summary, &r.tags, &r.body); err != nil {
+			return err
+		}
+		recs = append(recs, r)
+	}
+	if err := rows.Err(); err != nil {
+		return err
+	}
+	for _, r := range recs {
+		if _, err := s.db.Exec(`INSERT INTO posts_fts(rowid,title,summary,tags,body) VALUES(?,?,?,?,?)`,
+			r.id, r.title, r.summary, r.tags, stripHTML(r.body)); err != nil {
+			return err
+		}
+	}
+	return nil
 }
 
 func (s *Store) GetPost(slug string) (*Post, error) {

@@ -50,13 +50,25 @@ func main() {
 	}
 
 	app := &App{store: store, uploads: uploads, tmpl: map[string]*template.Template{}}
+	if err := store.ReindexFTS(); err != nil {
+		log.Printf("重建全文索引失败: %v", err)
+	}
 
-	// 磁盘上有 web/ 目录则用磁盘（开发模式，改完刷新即生效），否则用编译进二进制的版本
-	if st, err := os.Stat("web/templates"); err == nil && st.IsDir() {
-		app.webFS = os.DirFS("web")
-		app.dev = true
-		log.Printf("开发模式：从磁盘 ./web 加载模板与静态文件")
-	} else {
+	// 磁盘上有 web/ 目录则用磁盘（开发模式，改完刷新即生效），否则用编译进二进制的版本。
+	// 依次找：当前目录、可执行文件所在目录。
+	webDirs := []string{"web"}
+	if exe, err := os.Executable(); err == nil {
+		webDirs = append(webDirs, filepath.Join(filepath.Dir(exe), "web"))
+	}
+	for _, dir := range webDirs {
+		if st, err := os.Stat(filepath.Join(dir, "templates")); err == nil && st.IsDir() {
+			app.webFS = os.DirFS(dir)
+			app.dev = true
+			log.Printf("开发模式：从磁盘 %s 加载模板与静态文件", dir)
+			break
+		}
+	}
+	if app.webFS == nil {
 		sub, _ := fs.Sub(embeddedWeb, "web")
 		app.webFS = sub
 	}
@@ -86,7 +98,7 @@ func (a *App) routes() http.Handler {
 
 	// 静态与媒体文件
 	staticFS, _ := fs.Sub(a.webFS, "static")
-	mux.Handle("GET /static/", http.StripPrefix("/static/", cacheControl(http.FileServerFS(staticFS))))
+	mux.Handle("GET /static/", http.StripPrefix("/static/", a.cacheControl(http.FileServerFS(staticFS))))
 	mux.HandleFunc("GET /media/", a.handleMedia)
 
 	// 私人区域
@@ -112,9 +124,14 @@ func (a *App) routes() http.Handler {
 	return mux
 }
 
-func cacheControl(h http.Handler) http.Handler {
+// cacheControl 静态资源缓存；开发模式下禁用，改样式即时生效
+func (a *App) cacheControl(h http.Handler) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		w.Header().Set("Cache-Control", "public, max-age=3600")
+		if a.dev {
+			w.Header().Set("Cache-Control", "no-store")
+		} else {
+			w.Header().Set("Cache-Control", "public, max-age=3600")
+		}
 		h.ServeHTTP(w, r)
 	})
 }
