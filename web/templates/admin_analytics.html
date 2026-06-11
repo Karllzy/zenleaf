@@ -1,0 +1,47 @@
+{{define "content"}}
+<section class="pagehead">
+  <h1 class="reveal in">流量统计 <span class="grad">Analytics</span></h1>
+  <p class="crumbs"><a href="/admin">← 返回后台</a></p>
+</section>
+
+<section class="stats reveal in">
+  <div class="glass stat"><b>{{.Data.Views}}</b><span>今日浏览</span></div>
+  <div class="glass stat"><b>{{.Data.Uniques}}</b><span>今日访客</span></div>
+  <div class="glass stat"><b>{{.Data.Total30}}</b><span>近 30 天浏览</span></div>
+  <div class="glass stat"><b>{{.Data.Total}}</b><span>累计浏览</span></div>
+</section>
+
+<section class="sect">
+  <h2 class="reveal in">近 30 天趋势</h2>
+  <div class="glass card reveal in">
+    <div class="chart">
+      {{range .Data.Bars}}
+      <div class="cbar" title="{{.Day}} · 浏览 {{.Views}} · 访客 {{.Uniques}}">
+        <div class="cv" style="height:{{.Pct}}%"></div>
+        <div class="cu" style="height:{{.UPct}}%"></div>
+      </div>
+      {{end}}
+    </div>
+    <div class="legend dim"><span class="lv"></span> 浏览量　<span class="lu"></span> 独立访客</div>
+  </div>
+</section>
+
+<section class="sect">
+  <div class="grid2">
+    <div class="glass card reveal in">
+      <h3>热门页面（30 天）</h3>
+      <table class="table slim">
+        {{range .Data.TopPaths}}<tr><td class="mono">{{.Path}}</td><td class="num">{{.Count}}</td></tr>
+        {{else}}<tr><td class="dim">暂无数据</td></tr>{{end}}
+      </table>
+    </div>
+    <div class="glass card reveal in">
+      <h3>来源（30 天）</h3>
+      <table class="table slim">
+        {{range .Data.TopRefs}}<tr><td class="mono">{{.Path}}</td><td class="num">{{.Count}}</td></tr>
+        {{else}}<tr><td class="dim">暂无数据</td></tr>{{end}}
+      </table>
+    </div>
+  </div>
+</section>
+{{end}}

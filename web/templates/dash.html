@@ -1,0 +1,38 @@
+{{define "content"}}
+<section class="pagehead">
+  <h1 class="reveal in">私人面板 <span class="grad">Dashboard</span></h1>
+  <p class="dim">只有登录后才能看到这里</p>
+</section>
+
+<section class="stats reveal in">
+  <div class="glass stat"><b>{{.Data.Views}}</b><span>今日浏览</span></div>
+  <div class="glass stat"><b>{{.Data.Uniques}}</b><span>今日访客</span></div>
+  <div class="glass stat"><b>{{.Data.Total}}</b><span>累计浏览</span></div>
+  <div class="glass stat"><b>{{.Data.PostCount}}</b><span>文章总数</span></div>
+</section>
+
+<section class="sect">
+  <h2 class="reveal in">快捷入口</h2>
+  <div class="grid4">
+    <a class="glass tile tilt reveal in" href="/admin/upload"><div class="ticon">📦</div><h3>上传发布</h3><p>丢一个 Markdown 压缩包，一键变成文章。</p></a>
+    <a class="glass tile tilt reveal in" href="/admin/posts"><div class="ticon">📝</div><h3>文章管理</h3><p>编辑、发布、隐藏或删除文章。</p></a>
+    <a class="glass tile tilt reveal in" href="/admin/analytics"><div class="ticon">📈</div><h3>流量统计</h3><p>近 30 天的访问趋势与热门页面。</p></a>
+    <div class="glass tile reveal in dimtile"><div class="ticon">🧪</div><h3>更多业务</h3><p>预留位：以后的私人工具和业务面板都可以挂在这里。</p></div>
+  </div>
+</section>
+
+{{if .Data.Private}}
+<section class="sect">
+  <h2 class="reveal in">私密 / 未公开文章</h2>
+  <div class="results">
+    {{range .Data.Private}}
+    <a class="glass result reveal in" href="/blog/{{.Slug}}">
+      <h3>{{.Title}} <span class="pill">{{.Visibility}}</span></h3>
+      <p>{{.Summary}}</p>
+      <time>{{.PublishedAt}}</time>
+    </a>
+    {{end}}
+  </div>
+</section>
+{{end}}
+{{end}}

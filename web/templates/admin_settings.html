@@ -1,0 +1,17 @@
+{{define "content"}}
+<section class="pagehead">
+  <h1 class="reveal in">设置 <span class="grad">Settings</span></h1>
+  <p class="crumbs"><a href="/admin">← 返回后台</a></p>
+</section>
+
+<section class="sect narrow">
+  <form class="glass card reveal in" method="post" action="/admin/settings">
+    <h3>修改密码</h3>
+    {{if .Data.Flash}}<p class="error">{{.Data.Flash}}</p>{{end}}
+    <label>当前密码<input class="input" type="password" name="old" required></label>
+    <label>新密码（至少 8 位）<input class="input" type="password" name="new1" minlength="8" required></label>
+    <label>确认新密码<input class="input" type="password" name="new2" minlength="8" required></label>
+    <button class="btn primary" type="submit">保存</button>
+  </form>
+</section>
+{{end}}

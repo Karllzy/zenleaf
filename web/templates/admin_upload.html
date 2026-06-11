@@ -1,0 +1,44 @@
+{{define "content"}}
+<section class="pagehead">
+  <h1 class="reveal in">上传发布 <span class="grad">Publish</span></h1>
+  <p class="crumbs"><a href="/admin">← 返回后台</a></p>
+</section>
+
+<section class="sect narrow">
+  <form class="glass card reveal in" method="post" action="/admin/upload" enctype="multipart/form-data">
+    <label id="dropzone" class="dropzone">
+      <input type="file" name="files" multiple accept=".zip,.md,.markdown" hidden>
+      <div class="dz-inner">
+        <div class="ticon">📦</div>
+        <p><b>拖拽或点击选择文件</b></p>
+        <p class="dim">支持 .zip（Markdown + 图片/视频打包）或单个 .md 文件，可多选</p>
+      </div>
+    </label>
+    <div id="filelist" class="dim mono"></div>
+    <button class="btn primary wide" type="submit">一键发布</button>
+  </form>
+
+  {{if .Data.Report}}
+  <div class="glass card reveal in report">
+    <h3>发布结果</h3>
+    <ul>{{range .Data.Report}}<li class="mono">{{.}}</li>{{end}}</ul>
+  </div>
+  {{end}}
+
+  <div class="glass card reveal in prose">
+    <h3>压缩包格式说明</h3>
+    <p>zip 里每个 <code>.md</code> 文件都会成为一篇文章，同目录下的图片/视频会自动上传并修正引用路径。
+    可选的 front matter：</p>
+    <pre><code>---
+title: 文章标题
+date: 2026-06-11
+tags: 深度学习, 折腾
+summary: 一句话摘要
+visibility: public   # public / unlisted / private
+cover: cover.jpg
+---</code></pre>
+    <p>正文里直接写 <code>![图](img.png)</code> 或 <code>&lt;video src="demo.mp4" controls&gt;&lt;/video&gt;</code> 即可。
+    重复上传同名 slug 会覆盖更新文章。</p>
+  </div>
+</section>
+{{end}}

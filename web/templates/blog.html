@@ -1,0 +1,26 @@
+{{define "content"}}
+<section class="pagehead">
+  <h1 class="reveal in">博客 <span class="grad">Blog</span></h1>
+  {{if .Data.Tag}}<p class="dim">标签：{{.Data.Tag}} · <a href="/blog">清除筛选</a></p>{{end}}
+</section>
+
+<section class="sect">
+  {{if .Data.Posts}}
+  <div class="postgrid wide">
+    {{range .Data.Posts}}
+    <a class="glass pcard tilt reveal" href="/blog/{{.Slug}}">
+      {{if .Cover}}<div class="pcover" style="background-image:url('{{.Cover}}')"></div>{{end}}
+      <div class="pbody">
+        <time>{{.PublishedAt}}{{if ne .Visibility "public"}} · <span class="pill">{{.Visibility}}</span>{{end}}</time>
+        <h3>{{.Title}}</h3>
+        <p>{{.Summary}}</p>
+        <div class="tags">{{range .TagList}}<span class="tag">{{.}}</span>{{end}}</div>
+      </div>
+    </a>
+    {{end}}
+  </div>
+  {{else}}
+  <div class="glass card center reveal in"><p class="dim">还没有文章。</p></div>
+  {{end}}
+</section>
+{{end}}

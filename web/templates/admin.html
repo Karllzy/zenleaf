@@ -1,0 +1,36 @@
+{{define "content"}}
+<section class="pagehead">
+  <h1 class="reveal in">管理后台 <span class="grad">Admin</span></h1>
+</section>
+
+<section class="stats reveal in">
+  <div class="glass stat"><b>{{.Data.Views}}</b><span>今日浏览</span></div>
+  <div class="glass stat"><b>{{.Data.Uniques}}</b><span>今日访客</span></div>
+  <div class="glass stat"><b>{{.Data.Total}}</b><span>累计浏览</span></div>
+  <div class="glass stat"><b>{{.Data.PostCount}}</b><span>文章总数</span></div>
+</section>
+
+<section class="sect">
+  <div class="adminnav reveal in">
+    <a class="btn" href="/admin/upload">📦 上传发布</a>
+    <a class="btn" href="/admin/posts">📝 文章管理</a>
+    <a class="btn" href="/admin/posts/new">✍️ 新建文章</a>
+    <a class="btn" href="/admin/analytics">📈 流量统计</a>
+    <a class="btn" href="/admin/settings">🔐 设置</a>
+    <form method="post" action="/admin/logout" style="display:inline"><button class="btn danger" type="submit">退出登录</button></form>
+  </div>
+</section>
+
+<section class="sect">
+  <h2 class="reveal in">最近文章</h2>
+  <div class="results">
+    {{range .Data.Recent}}
+    <a class="glass result reveal in" href="/admin/posts/{{.ID}}/edit">
+      <h3>{{.Title}} {{if ne .Visibility "public"}}<span class="pill">{{.Visibility}}</span>{{end}}</h3>
+      <p>{{.Summary}}</p>
+      <time>{{.PublishedAt}}</time>
+    </a>
+    {{end}}
+  </div>
+</section>
+{{end}}

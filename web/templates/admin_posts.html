@@ -1,0 +1,39 @@
+{{define "content"}}
+<section class="pagehead">
+  <h1 class="reveal in">文章管理 <span class="grad">Posts</span></h1>
+  <p class="crumbs"><a href="/admin">← 返回后台</a> · <a href="/admin/posts/new">新建文章</a></p>
+</section>
+
+<section class="sect">
+  <div class="glass card reveal in tablecard">
+    <table class="table">
+      <thead><tr><th>标题</th><th>日期</th><th>可见性</th><th>操作</th></tr></thead>
+      <tbody>
+      {{range .Data.Posts}}
+      <tr>
+        <td><a href="/blog/{{.Slug}}">{{.Title}}</a><br><span class="dim mono">/blog/{{.Slug}}</span></td>
+        <td class="dim">{{.PublishedAt}}</td>
+        <td>
+          <form method="post" action="/admin/posts/{{.ID}}/visibility">
+            <select name="visibility" onchange="this.form.submit()" class="input slim">
+              <option value="public" {{if eq .Visibility "public"}}selected{{end}}>公开</option>
+              <option value="unlisted" {{if eq .Visibility "unlisted"}}selected{{end}}>不公开列出</option>
+              <option value="private" {{if eq .Visibility "private"}}selected{{end}}>私密</option>
+            </select>
+          </form>
+        </td>
+        <td class="actions">
+          <a class="btn slim" href="/admin/posts/{{.ID}}/edit">编辑</a>
+          <form method="post" action="/admin/posts/{{.ID}}/delete" onsubmit="return confirm('确定删除《{{.Title}}》？媒体文件也会一并删除。')">
+            <button class="btn slim danger" type="submit">删除</button>
+          </form>
+        </td>
+      </tr>
+      {{else}}
+      <tr><td colspan="4" class="dim center">还没有文章，去「上传发布」试试。</td></tr>
+      {{end}}
+      </tbody>
+    </table>
+  </div>
+</section>
+{{end}}

@@ -1,0 +1,12 @@
+{{define "content"}}
+<section class="sect narrow vcenter">
+  <form class="glass card loginbox reveal in" method="post" action="/admin/login">
+    <div class="avatar small"><span>ZL</span></div>
+    <h2 class="center">欢迎回来</h2>
+    {{if .Data.Flash}}<p class="error">{{.Data.Flash}}</p>{{end}}
+    <input type="hidden" name="next" value="{{.Data.Next}}">
+    <input class="input" type="password" name="password" placeholder="管理员密码" autofocus required>
+    <button class="btn primary wide" type="submit">登录</button>
+  </form>
+</section>
+{{end}}

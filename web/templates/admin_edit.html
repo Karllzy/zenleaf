@@ -1,0 +1,32 @@
+{{define "content"}}
+{{with .Data.Post}}
+<section class="pagehead">
+  <h1 class="reveal in">{{if .ID}}编辑文章{{else}}新建文章{{end}} <span class="grad">Edit</span></h1>
+  <p class="crumbs"><a href="/admin/posts">← 返回文章列表</a></p>
+</section>
+
+<section class="sect">
+  <form class="glass card editform reveal in" method="post" action="/admin/posts/save">
+    <div class="formrow">
+      <label>标题<input class="input" name="title" value="{{.Title}}" required></label>
+      <label>Slug（URL）<input class="input mono" name="slug" value="{{.Slug}}" placeholder="my-post" required></label>
+    </div>
+    <div class="formrow">
+      <label>日期<input class="input" type="date" name="published_at" value="{{.PublishedAt}}"></label>
+      <label>可见性
+        <select class="input" name="visibility">
+          <option value="public" {{if eq .Visibility "public"}}selected{{end}}>公开</option>
+          <option value="unlisted" {{if eq .Visibility "unlisted"}}selected{{end}}>不公开列出</option>
+          <option value="private" {{if eq .Visibility "private"}}selected{{end}}>私密（需登录）</option>
+        </select>
+      </label>
+    </div>
+    <label>标签（逗号分隔）<input class="input" name="tags" value="{{.Tags}}" placeholder="深度学习, 折腾"></label>
+    <label>摘要<input class="input" name="summary" value="{{.Summary}}"></label>
+    <label>封面图 URL（可选）<input class="input mono" name="cover" value="{{.Cover}}" placeholder="/media/my-post/cover.jpg"></label>
+    <label>正文（Markdown）<textarea class="input mono" name="body_md" rows="22" required>{{.BodyMD}}</textarea></label>
+    <button class="btn primary" type="submit">保存</button>
+  </form>
+</section>
+{{end}}
+{{end}}

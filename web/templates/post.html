@@ -1,0 +1,16 @@
+{{define "content"}}
+{{with .Data.Post}}
+<article class="article">
+  <header class="pagehead">
+    <p class="crumbs"><a href="/blog">← 返回博客</a></p>
+    <h1 class="reveal in">{{.Title}}</h1>
+    <p class="dim">{{.PublishedAt}}{{if .UpdatedAt}} · 更新于 {{.UpdatedAt}}{{end}}
+      {{if ne .Visibility "public"}} · <span class="pill">{{.Visibility}}</span>{{end}}</p>
+    <div class="tags center">{{range .TagList}}<a class="tag" href="/blog?tag={{.}}">{{.}}</a>{{end}}</div>
+  </header>
+  <div class="glass card prose reveal in">
+    {{safe .BodyHTML}}
+  </div>
+</article>
+{{end}}
+{{end}}
