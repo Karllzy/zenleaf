@@ -24,9 +24,11 @@ func (a *App) track(r *http.Request) {
 
 func (a *App) handleHome(w http.ResponseWriter, r *http.Request) {
 	a.track(r)
-	posts, _ := a.store.ListPosts(false, "", 4)
+	featured, _ := a.store.ListFeaturedPosts(3)
+	recent, _ := a.store.ListPosts(false, "", 3)
 	a.render(w, r, "index", "Zhenye Li · 李振业", "home", map[string]any{
-		"Posts": posts,
+		"FeaturedPosts": featured,
+		"RecentPosts":   recent,
 	})
 }
 

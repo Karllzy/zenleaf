@@ -3,138 +3,272 @@
 
 <section class="hero2">
   <div class="hero-left">
-    <p class="eyebrow reveal in">算法工程师 · 工学博士 · 江苏扬州</p>
+    <p class="eyebrow reveal in">
+      <span class="lang-zh">算法工程师 · 工学博士 · 江苏扬州</span>
+      <span class="lang-en">Computer Vision Engineer · Ph.D. · Yangzhou, China</span>
+    </p>
     <h1 class="reveal in d1">李振业<span class="en grad">Zhenye Li</span></h1>
-    <p class="lead reveal in d2">把深度学习和高光谱成像做成产线上真正运转的设备。<br>
+    <p class="lead reveal in d2 lang-zh">把深度学习和高光谱成像做成产线上真正运转的设备。<br>
       研究方向：计算机视觉 / 无损检测 / 高光谱与近红外成像 / 模型轻量化部署。</p>
+    <p class="lead reveal in d2 lang-en">Turning deep learning and hyperspectral imaging into inspection systems that work on real production lines.<br>
+      Research: computer vision / non-destructive inspection / hyperspectral and NIR imaging / efficient deployment.</p>
     <div class="cta left reveal in d3">
       <a class="btn primary" href="https://github.com/Karllzy" target="_blank" rel="noopener">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5A11.5 11.5 0 0 0 .5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.55v-2.17c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.72-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.59.23 2.76.11 3.05.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.26 5.66.41.36.78 1.05.78 2.12v3.14c0 .3.2.66.8.55A11.5 11.5 0 0 0 23.5 12 11.5 11.5 0 0 0 12 .5Z"/></svg>
         GitHub
       </a>
       <a class="btn" href="https://scholar.google.com/citations?user=3m3cnJkAAAAJ" target="_blank" rel="noopener">Google Scholar</a>
-      <a class="btn" href="mailto:zhenye@njfu.edu.cn">联系我</a>
+      <a class="btn" href="mailto:lizhenye5308@163.com"><span class="lang-zh">联系我</span><span class="lang-en">Contact</span></a>
     </div>
     <div class="ministats reveal in d4">
-      <div class="mstat"><b class="count" data-n="651">0</b><i>+</i><span>论文引用</span></div>
+      <div class="mstat"><b class="count" data-n="651">0</b><i>+</i><span><span class="lang-zh">论文引用</span><span class="lang-en">Citations</span></span></div>
       <div class="mstat"><b class="count" data-n="14">0</b><span>h-index</span></div>
       <div class="mstat"><b class="count" data-n="16">0</b><span>i10-index</span></div>
-      <div class="mstat"><b class="count" data-n="12">0</b><span>授权专利</span></div>
+      <div class="mstat"><b class="count" data-n="12">0</b><span><span class="lang-zh">授权专利</span><span class="lang-en">Patents</span></span></div>
     </div>
   </div>
 
-  <aside class="glass workcard reveal in d2">
-    <h3>代表工作</h3>
-    {{range .Data.Posts}}
-    <a class="workrow" href="/blog/{{.Slug}}">
-      {{if .Cover}}<span class="wthumb" style="background-image:url('{{.Cover}}')"></span>{{else}}<span class="wthumb plain"></span>{{end}}
-      <span class="wtext"><b>{{.Title}}</b><time>{{.PublishedAt}}</time></span>
-    </a>
-    {{end}}
-    <a class="workmore" href="/blog">全部文章 →</a>
+  <aside class="glass workshowcase reveal in d2" data-carousel>
+    <header class="showcase-head">
+      <div class="showcase-tabs" role="tablist" aria-label="工作分类">
+        <button class="showcase-tab active" type="button" role="tab" aria-selected="true" data-carousel-tab="featured">
+          <span class="lang-zh">代表工作</span><span class="lang-en">Featured</span>
+        </button>
+        <button class="showcase-tab" type="button" role="tab" aria-selected="false" data-carousel-tab="recent">
+          <span class="lang-zh">近期工作</span><span class="lang-en">Recent</span>
+        </button>
+      </div>
+      <span class="showcase-count" aria-live="polite"><b data-carousel-current>01</b> / <span data-carousel-total>04</span></span>
+    </header>
+
+    <div class="poster-stage">
+      <div class="poster-track active" data-carousel-panel="featured" role="tabpanel">
+        {{range .Data.FeaturedPosts}}
+        <article class="workposter" data-carousel-slide>
+          <a class="poster-link" href="/blog/{{.Slug}}" aria-label="{{.Title}}">
+            {{if .Cover}}<span class="poster-image" style="background-image:url('{{.Cover}}')"></span>{{else}}<span class="poster-image plain"></span>{{end}}
+            <span class="poster-scrim"></span>
+            <span class="poster-content">
+              <span class="poster-meta">
+                <span>{{if .Featured}}<span class="lang-zh">编辑精选</span><span class="lang-en">Editor’s Pick</span>{{else}}<span class="lang-zh">热门文章</span><span class="lang-en">Most Viewed</span>{{end}}</span>
+                <time>{{.PublishedAt}}</time>
+              </span>
+              <strong>{{.Title}}</strong>
+              <span class="poster-summary">{{.Summary}}</span>
+              <span class="poster-tags">{{range .TagList}}<i>{{.}}</i>{{end}}</span>
+              <span class="poster-more"><span class="lang-zh">阅读项目</span><span class="lang-en">Read Project</span> <b>↗</b></span>
+            </span>
+          </a>
+        </article>
+        {{else}}
+        <div class="poster-empty"><span class="lang-zh">暂无公开文章</span><span class="lang-en">No public posts yet</span></div>
+        {{end}}
+      </div>
+
+      <div class="poster-track" data-carousel-panel="recent" role="tabpanel" hidden>
+        {{range .Data.RecentPosts}}
+        <article class="workposter" data-carousel-slide>
+          <a class="poster-link" href="/blog/{{.Slug}}" aria-label="{{.Title}}">
+            {{if .Cover}}<span class="poster-image" style="background-image:url('{{.Cover}}')"></span>{{else}}<span class="poster-image plain"></span>{{end}}
+            <span class="poster-scrim"></span>
+            <span class="poster-content">
+              <span class="poster-meta">
+                <span><span class="lang-zh">最近发布</span><span class="lang-en">Recently Published</span></span>
+                <time>{{.PublishedAt}}</time>
+              </span>
+              <strong>{{.Title}}</strong>
+              <span class="poster-summary">{{.Summary}}</span>
+              <span class="poster-tags">{{range .TagList}}<i>{{.}}</i>{{end}}</span>
+              <span class="poster-more"><span class="lang-zh">阅读项目</span><span class="lang-en">Read Project</span> <b>↗</b></span>
+            </span>
+          </a>
+        </article>
+        {{else}}
+        <div class="poster-empty"><span class="lang-zh">暂无近期文章</span><span class="lang-en">No recent posts yet</span></div>
+        {{end}}
+      </div>
+    </div>
+
+    <footer class="showcase-controls">
+      <div class="showcase-dots" data-carousel-dots aria-label="海报页码"></div>
+      <div class="showcase-arrows">
+        <button type="button" data-carousel-prev aria-label="上一张">←</button>
+        <button type="button" data-carousel-next aria-label="下一张">→</button>
+      </div>
+    </footer>
   </aside>
 </section>
 
 <section class="sect">
-  <h2 class="reveal">关于我 <span class="grad">About</span></h2>
+  <h2 class="reveal"><span class="lang-zh">关于我</span><span class="lang-en">About Me</span> <span class="grad">About</span></h2>
   <div class="glass card prose reveal">
-    <p>我是李振业，工学博士，本科毕业于南京林业大学自动化专业，博士同样毕业于南京林业大学（机械工程，2025 年 6 月）。
-    博士期间的研究方向是<strong>深度学习与近红外/高光谱成像在农产品无损检测中的应用</strong>，
-    目前在工业界从事计算机视觉与算法工程工作。</p>
-    <p>博士期间的几个项目——棉花地膜分选、糖果质检、木皮缺陷检测、烟梗杂质分选——都从算法一路做到了产线设备，
-    有的还卖到了海外。工作之外，我喜欢折腾自托管服务和硬件，这个网站就是我用 Go 写的单二进制小引擎驱动的。</p>
+    <div class="lang-zh">
+      <p>我是李振业，工学博士。本科就读于南京林业大学自动化专业，2019—2021 年攻读控制科学与工程硕士，
+      2021—2025 年攻读机械工程博士，并于 2023—2024 年在加拿大阿尔伯塔大学联合培养。</p>
+      <p>我的研究聚焦<strong>深度学习与近红外/高光谱成像在农产品和工业品无损检测中的应用</strong>，
+      目前在工业界从事计算机视觉与算法工程工作。棉花地膜分选、糖果质检、木皮缺陷检测和烟梗杂质分选等项目，
+      都从算法一路做到了产线设备，其中部分设备已应用于海外市场。</p>
+    </div>
+    <div class="lang-en">
+      <p>I am Zhenye Li, Ph.D. in Engineering. After studying Automation at Nanjing Forestry University, I completed a master's program
+      in Control Science and Engineering from 2019 to 2021 and a Ph.D. in Mechanical Engineering from 2021 to 2025.
+      From 2023 to 2024, I was a joint Ph.D. researcher at the University of Alberta, Canada.</p>
+      <p>My research focuses on <strong>deep learning with near-infrared and hyperspectral imaging for non-destructive inspection</strong>.
+      I now work in industry on computer vision and production-grade algorithms. My projects in cotton-film sorting, candy inspection,
+      wood veneer defect detection and tobacco impurity sorting have progressed from research prototypes to deployed equipment.</p>
+    </div>
+  </div>
+  <div class="milestone-grid">
+    <a class="glass milestone reveal" href="https://www.njfu.edu.cn/" target="_blank" rel="noopener">
+      <span class="milestone-mark mark-njfu" aria-hidden="true">NJFU</span>
+      <span class="milestone-copy">
+        <span class="workkicker"><span class="lang-zh">学术里程碑</span><span class="lang-en">Academic Milestone</span></span>
+        <h3><span class="lang-zh">南京林业大学机械工程博士</span><span class="lang-en">Ph.D. in Mechanical Engineering · NJFU</span></h3>
+        <p><span class="lang-zh">2025 年取得博士学位</span><span class="lang-en">Doctoral degree awarded in 2025</span></p>
+      </span>
+      <span class="milestone-arrow" aria-hidden="true">↗</span>
+    </a>
+    <a class="glass milestone reveal d1" href="https://www.ualberta.ca/" target="_blank" rel="noopener">
+      <span class="milestone-mark mark-ualberta" aria-hidden="true">UAlberta</span>
+      <span class="milestone-copy">
+        <span class="workkicker"><span class="lang-zh">国际研究经历</span><span class="lang-en">International Research</span></span>
+        <h3><span class="lang-zh">加拿大阿尔伯塔大学联合培养博士</span><span class="lang-en">Joint Ph.D. Researcher · University of Alberta</span></h3>
+        <p><span class="lang-zh">2023—2024 · Edmonton, Canada</span><span class="lang-en">2023–2024 · Edmonton, Canada</span></p>
+      </span>
+      <span class="milestone-arrow" aria-hidden="true">↗</span>
+    </a>
+    <a class="glass milestone reveal d2" href="https://article.xuexi.cn/articles/index.html?art_id=8224190054829317057&amp;item_id=8224190054829317057&amp;reedit_timestamp=1657874623000&amp;to_audit_timestamp=2022-07-15%2016%3A43%3A43&amp;study_style_id=feeds_default&amp;t=1745806309129&amp;showmenu=false&amp;ref_read_id=5dc3cc24-3a68-4e5a-8d28-76fc143819c0_1781236326008&amp;pid=&amp;ptype=-1&amp;source=share&amp;share_to=copylink" target="_blank" rel="noopener">
+      <span class="milestone-mark mark-xuexi" aria-hidden="true">学习<br>强国</span>
+      <span class="milestone-copy">
+        <span class="workkicker"><span class="lang-zh">媒体报道</span><span class="lang-en">Media Feature</span></span>
+        <h3><span class="lang-zh">学习强国专题报道</span><span class="lang-en">Featured by Xuexi Qiangguo</span></h3>
+        <p><span class="lang-zh">科研与创新实践获得国家级学习平台关注</span><span class="lang-en">Research and innovation featured on a national learning platform</span></p>
+      </span>
+      <span class="milestone-arrow" aria-hidden="true">↗</span>
+    </a>
+    <a class="glass milestone reveal d3" href="https://app.myzaker.com/news/article.php?pk=5ac362b81bc8e05b100002ce" target="_blank" rel="noopener">
+      <span class="milestone-mark mark-modern" aria-hidden="true">MODERN</span>
+      <span class="milestone-copy">
+        <span class="workkicker"><span class="lang-zh">本科创新项目 · 现代快报</span><span class="lang-en">Undergraduate Project · Modern Express</span></span>
+        <h3><span class="lang-zh">牛！这群大学生发明出擅长写古诗的机器人</span><span class="lang-en">A Poetry-writing Calligraphy Robot Built by Students</span></h3>
+        <p><span class="lang-zh">书法机器人项目获现代快报报道</span><span class="lang-en">Calligraphy robot project featured by Modern Express</span></p>
+      </span>
+      <span class="milestone-arrow" aria-hidden="true">↗</span>
+    </a>
   </div>
 </section>
 
 <section class="sect">
-  <h2 class="reveal">研究方向 <span class="grad">Research</span></h2>
+  <h2 class="reveal"><span class="lang-zh">研究方向</span><span class="lang-en">Research</span> <span class="grad">Research</span></h2>
   <div class="grid4">
     <div class="glass tile reveal">
       <div class="ticon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 2 7l10 5 10-5-10-5Z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg></div>
-      <h3>深度学习</h3>
-      <p>目标检测、小样本学习、长尾分布、神经架构搜索与模型泛化。</p>
+      <h3><span class="lang-zh">深度学习</span><span class="lang-en">Deep Learning</span></h3>
+      <p><span class="lang-zh">目标检测、小样本学习、长尾分布、神经架构搜索与模型泛化。</span><span class="lang-en">Object detection, few-shot learning, long-tail distributions, neural architecture search and generalization.</span></p>
       <div class="rlinks">
-        <a href="/blog/wood-defect-detection">项目 · 木皮缺陷检测</a>
-        <a href="https://www.mdpi.com/1424-8220/20/16/4398" target="_blank" rel="noopener">论文 · NAS + Mask R-CNN ↗</a>
+        <a href="/blog/wood-defect-detection"><span class="lang-zh">项目 · 木皮缺陷检测</span><span class="lang-en">Project · Wood Defects</span></a>
+        <a href="https://www.mdpi.com/1424-8220/20/16/4398" target="_blank" rel="noopener"><span class="lang-zh">论文</span><span class="lang-en">Paper</span> · NAS + Mask R-CNN ↗</a>
       </div>
     </div>
     <div class="glass tile reveal d1">
       <div class="ticon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12c2-5 4-7 6-7s3 3 4 7 2 7 4 7 4-2 6-7"/><path d="M2 17h20" opacity=".35"/><path d="M2 7h20" opacity=".35"/></svg></div>
-      <h3>高光谱 / 近红外成像</h3>
-      <p>光谱图像分析与多模态融合，让机器看见肉眼看不见的差异。</p>
+      <h3><span class="lang-zh">高光谱 / 近红外成像</span><span class="lang-en">Hyperspectral / NIR Imaging</span></h3>
+      <p><span class="lang-zh">光谱图像分析与多模态融合，让机器看见肉眼看不见的差异。</span><span class="lang-en">Spectral image analysis and multimodal fusion for differences beyond human vision.</span></p>
       <div class="rlinks">
-        <a href="/blog/cotton-impurity-detection">项目 · 棉花地膜分选</a>
-        <a href="https://ieeexplore.ieee.org/document/9094372/" target="_blank" rel="noopener">论文 · IEEE Access ↗</a>
+        <a href="/blog/cotton-impurity-detection"><span class="lang-zh">项目 · 棉花地膜分选</span><span class="lang-en">Project · Cotton Sorting</span></a>
+        <a href="https://ieeexplore.ieee.org/document/9094372/" target="_blank" rel="noopener"><span class="lang-zh">论文</span><span class="lang-en">Paper</span> · IEEE Access ↗</a>
       </div>
     </div>
     <div class="glass tile reveal d2">
       <div class="ticon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4-4"/><path d="M8 11h6M11 8v6" opacity=".5"/></svg></div>
-      <h3>无损检测</h3>
-      <p>农产品与工业品的缺陷检测、杂质分选与在线实时质量评估。</p>
+      <h3><span class="lang-zh">无损检测</span><span class="lang-en">Non-destructive Inspection</span></h3>
+      <p><span class="lang-zh">农产品与工业品的缺陷检测、杂质分选与在线实时质量评估。</span><span class="lang-en">Defect detection, impurity sorting and real-time quality assessment for agricultural and industrial products.</span></p>
       <div class="rlinks">
-        <a href="/blog/candy-quality-inspection">项目 · 糖果质检机</a>
-        <a href="https://scholar.google.com/citations?user=3m3cnJkAAAAJ" target="_blank" rel="noopener">论文 · 无损检测综述 ↗</a>
+        <a href="/blog/candy-quality-inspection"><span class="lang-zh">项目 · 糖果质检机</span><span class="lang-en">Project · Candy Inspection</span></a>
+        <a href="https://scholar.google.com/citations?user=3m3cnJkAAAAJ" target="_blank" rel="noopener"><span class="lang-zh">论文 · 无损检测综述</span><span class="lang-en">Paper · NDE Review</span> ↗</a>
       </div>
     </div>
     <div class="glass tile reveal d3">
       <div class="ticon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="5" width="14" height="14" rx="2"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/></svg></div>
-      <h3>工程落地</h3>
-      <p>边缘端推理、嵌入式部署，把论文里的模型变成产线上的设备。</p>
+      <h3><span class="lang-zh">工程落地</span><span class="lang-en">Production Deployment</span></h3>
+      <p><span class="lang-zh">边缘端推理、嵌入式部署，把论文里的模型变成产线上的设备。</span><span class="lang-en">Edge inference and embedded deployment that turn research models into production equipment.</span></p>
       <div class="rlinks">
-        <a href="/blog/tobacco-impurity-sorting">项目 · 烟梗杂质分选</a>
-        <a href="/blog/candy-quality-inspection">项目 · 出海的质检机</a>
+        <a href="/blog/tobacco-impurity-sorting"><span class="lang-zh">项目 · 烟梗杂质分选</span><span class="lang-en">Project · Tobacco Sorting</span></a>
+        <a href="/blog/candy-quality-inspection"><span class="lang-zh">项目 · 出海的质检机</span><span class="lang-en">Project · Exported Inspector</span></a>
       </div>
     </div>
   </div>
 </section>
 
 <section class="sect">
-  <h2 class="reveal">代表论文 <span class="grad">Publications</span></h2>
+  <h2 class="reveal"><span class="lang-zh">代表论文</span><span class="lang-en">Selected Publications</span> <span class="grad">Publications</span></h2>
   <div class="pubs">
     <a class="glass pub reveal" href="https://www.mdpi.com/1424-8220/20/16/4398" target="_blank" rel="noopener">
       <span class="year">2020</span>
       <span class="ptitle">Defect detection of industry wood veneer based on NAS and multi-channel mask R-CNN<em>Sensors</em></span>
-      <span class="cite">144 引用</span>
+      <span class="cite">144 <span class="lang-zh">引用</span><span class="lang-en">citations</span></span>
     </a>
     <a class="glass pub reveal d1" href="https://ieeexplore.ieee.org/document/9094372/" target="_blank" rel="noopener">
       <span class="year">2020</span>
       <span class="ptitle">Online sorting of the film on cotton based on deep learning and hyperspectral imaging<em>IEEE Access</em></span>
-      <span class="cite">67 引用</span>
+      <span class="cite">67 <span class="lang-zh">引用</span><span class="lang-en">citations</span></span>
     </a>
     <a class="glass pub reveal d2" href="https://www.mdpi.com/1996-1073/14/24/8498" target="_blank" rel="noopener">
       <span class="year">2021</span>
       <span class="ptitle">Solar radiation prediction based on convolution neural network and long short-term memory<em>Energies</em></span>
-      <span class="cite">58 引用</span>
+      <span class="cite">58 <span class="lang-zh">引用</span><span class="lang-en">citations</span></span>
     </a>
     <a class="glass pub reveal d3" href="https://scholar.google.com/citations?user=3m3cnJkAAAAJ" target="_blank" rel="noopener">
       <span class="year">2024</span>
       <span class="ptitle">Review of deep learning-based methods for non-destructive evaluation of agricultural products<em>综述</em></span>
-      <span class="cite">50 引用</span>
+      <span class="cite">50 <span class="lang-zh">引用</span><span class="lang-en">citations</span></span>
     </a>
     <a class="glass pub reveal d4" href="https://scholar.google.com/citations?user=3m3cnJkAAAAJ" target="_blank" rel="noopener">
       <span class="year">2022</span>
       <span class="ptitle">Apple-Net: A model based on improved YOLOv5 to detect the apple leaf diseases<em>YOLOv5 改进</em></span>
-      <span class="cite">49 引用</span>
+      <span class="cite">49 <span class="lang-zh">引用</span><span class="lang-en">citations</span></span>
     </a>
   </div>
-  <p class="more reveal"><a href="https://scholar.google.com/citations?user=3m3cnJkAAAAJ" target="_blank" rel="noopener">在 Google Scholar 查看全部论文 →</a></p>
+  <p class="more reveal"><a href="https://scholar.google.com/citations?user=3m3cnJkAAAAJ" target="_blank" rel="noopener"><span class="lang-zh">在 Google Scholar 查看全部论文</span><span class="lang-en">View all publications on Google Scholar</span> →</a></p>
 </section>
 
 <section class="sect">
-  <h2 class="reveal">经历 <span class="grad">Timeline</span></h2>
+  <h2 class="reveal"><span class="lang-zh">经历</span><span class="lang-en">Experience</span> <span class="grad">Timeline</span></h2>
   <div class="timeline">
-    <div class="titem reveal"><span class="tdot"></span><div class="glass tcard"><b>2025 — 至今</b><h3>算法工程师</h3><p>计算机视觉与光电算法的工程化落地。</p></div></div>
-    <div class="titem reveal d1"><span class="tdot"></span><div class="glass tcard"><b>2019 — 2025</b><h3>博士 · 机械工程</h3><p>南京林业大学。深度学习与近红外/高光谱成像在农产品无损检测中的应用。两次获博士研究生国家奖学金。</p></div></div>
-    <div class="titem reveal d2"><span class="tdot"></span><div class="glass tcard"><b>2015 — 2019</b><h3>本科 · 自动化</h3><p>南京林业大学。省级机器人大赛一等奖、"挑战杯"全国特等奖等。</p></div></div>
+    <div class="titem reveal"><span class="tdot"></span><div class="glass tcard">
+      <b><span class="lang-zh">2025 — 至今</span><span class="lang-en">2025 — Present</span></b>
+      <h3><span class="lang-zh">算法工程师</span><span class="lang-en">Algorithm Engineer</span></h3>
+      <p><span class="lang-zh">计算机视觉与光电算法的工程化落地。</span><span class="lang-en">Production deployment of computer vision and optoelectronic algorithms.</span></p>
+    </div></div>
+    <div class="titem featured reveal d1"><span class="tdot"></span><div class="glass tcard">
+      <b>2023 — 2024</b>
+      <h3><span class="lang-zh">联合培养博士 · University of Alberta</span><span class="lang-en">Joint Ph.D. Researcher · University of Alberta</span></h3>
+      <p><span class="lang-zh">加拿大阿尔伯塔大学，国际联合培养与学术研究经历。</span><span class="lang-en">International joint training and research experience in Canada.</span></p>
+    </div></div>
+    <div class="titem reveal d2"><span class="tdot"></span><div class="glass tcard">
+      <b>2021 — 2025</b>
+      <h3><span class="lang-zh">博士 · 机械工程</span><span class="lang-en">Ph.D. · Mechanical Engineering</span></h3>
+      <p><span class="lang-zh">南京林业大学。深度学习与近红外/高光谱成像在农产品无损检测中的应用。两次获博士研究生国家奖学金。</span><span class="lang-en">Nanjing Forestry University. Deep learning and NIR/hyperspectral imaging for non-destructive inspection of agricultural products. Twice awarded the National Scholarship for Doctoral Students.</span></p>
+    </div></div>
+    <div class="titem reveal d3"><span class="tdot"></span><div class="glass tcard">
+      <b>2019 — 2021</b>
+      <h3><span class="lang-zh">硕士 · 控制科学与工程</span><span class="lang-en">Master's · Control Science and Engineering</span></h3>
+      <p><span class="lang-zh">南京林业大学。</span><span class="lang-en">Nanjing Forestry University.</span></p>
+    </div></div>
+    <div class="titem reveal d4"><span class="tdot"></span><div class="glass tcard">
+      <b>2015 — 2019</b>
+      <h3><span class="lang-zh">本科 · 自动化</span><span class="lang-en">B.Eng. · Automation</span></h3>
+      <p><span class="lang-zh">南京林业大学。省级机器人大赛一等奖、“挑战杯”全国特等奖等。</span><span class="lang-en">Nanjing Forestry University. Awards include first prize in a provincial robotics competition and a national grand prize in the Challenge Cup.</span></p>
+    </div></div>
   </div>
 </section>
 
 <section class="sect contact">
   <div class="glass card center reveal">
-    <h2>找到我 <span class="grad">Contact</span></h2>
-    <p class="dim">学术合作或技术交流，欢迎邮件。</p>
+    <h2><span class="lang-zh">找到我</span><span class="lang-en">Get in Touch</span> <span class="grad">Contact</span></h2>
+    <p class="dim"><span class="lang-zh">学术合作或技术交流，欢迎邮件。</span><span class="lang-en">For research collaboration or technical discussion, feel free to email me.</span></p>
     <div class="cta">
-      <a class="btn primary" href="mailto:zhenye@njfu.edu.cn">zhenye@njfu.edu.cn</a>
+      <a class="btn primary" href="mailto:lizhenye5308@163.com">lizhenye5308@163.com</a>
       <a class="btn" href="mailto:li.zhenye@qq.com">li.zhenye@qq.com</a>
     </div>
   </div>

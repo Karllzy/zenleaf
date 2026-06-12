@@ -1,7 +1,7 @@
 {{define "content"}}
 <section class="pagehead">
-  <h1 class="reveal in">博客 <span class="grad">Blog</span></h1>
-  {{if .Data.Tag}}<p class="dim">标签：{{.Data.Tag}} · <a href="/blog">清除筛选</a></p>{{end}}
+  <h1 class="reveal in"><span class="lang-zh">博客</span><span class="lang-en">Writing</span> <span class="grad">Blog</span></h1>
+  {{if .Data.Tag}}<p class="dim"><span class="lang-zh">标签</span><span class="lang-en">Tag</span>：{{.Data.Tag}} · <a href="/blog"><span class="lang-zh">清除筛选</span><span class="lang-en">Clear filter</span></a></p>{{end}}
 </section>
 
 <section class="sect">
@@ -20,7 +20,7 @@
     {{end}}
   </div>
   {{else}}
-  <div class="glass card center reveal in"><p class="dim">还没有文章。</p></div>
+  <div class="glass card center reveal in"><p class="dim"><span class="lang-zh">还没有文章。</span><span class="lang-en">No posts yet.</span></p></div>
   {{end}}
 </section>
 {{end}}

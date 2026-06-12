@@ -130,6 +130,10 @@ func (a *App) handleAdminSave(w http.ResponseWriter, r *http.Request) {
 		http.Error(w, "保存失败: "+err.Error(), 500)
 		return
 	}
+	if err := a.store.SetFeatured(p.ID, r.FormValue("featured") == "1"); err != nil {
+		http.Error(w, "保存精选状态失败: "+err.Error(), 500)
+		return
+	}
 	http.Redirect(w, r, "/admin/posts?msg="+url.QueryEscape("已保存《"+p.Title+"》"), http.StatusFound)
 }
 

@@ -34,6 +34,7 @@ CREATE TABLE IF NOT EXISTS posts(
 	body_md TEXT NOT NULL,
 	body_html TEXT NOT NULL,
 	visibility TEXT NOT NULL DEFAULT 'public',
+	featured INTEGER NOT NULL DEFAULT 0,
 	published_at TEXT NOT NULL DEFAULT '',
 	updated_at TEXT NOT NULL DEFAULT ''
 );
@@ -60,11 +61,43 @@ func OpenStore(path string) (*Store, error) {
 	if _, err := db.Exec(schema); err != nil {
 		return nil, err
 	}
+	if err := ensurePostColumns(db); err != nil {
+		return nil, err
+	}
 	s := &Store{db: db}
 	if err := s.loadSecret(); err != nil {
 		return nil, err
 	}
 	return s, nil
+}
+
+func ensurePostColumns(db *sql.DB) error {
+	rows, err := db.Query(`PRAGMA table_info(posts)`)
+	if err != nil {
+		return err
+	}
+	hasFeatured := false
+	for rows.Next() {
+		var cid int
+		var name, typ string
+		var notNull, pk int
+		var defaultValue any
+		if err := rows.Scan(&cid, &name, &typ, &notNull, &defaultValue, &pk); err != nil {
+			rows.Close()
+			return err
+		}
+		if name == "featured" {
+			hasFeatured = true
+		}
+	}
+	if err := rows.Close(); err != nil {
+		return err
+	}
+	if hasFeatured {
+		return nil
+	}
+	_, err = db.Exec(`ALTER TABLE posts ADD COLUMN featured INTEGER NOT NULL DEFAULT 0`)
+	return err
 }
 
 // ---------- 设置 / 密钥 / 密码 ----------
@@ -148,6 +181,7 @@ type Post struct {
 	BodyMD      string
 	BodyHTML    string
 	Visibility  string // public | unlisted | private
+	Featured    bool
 	PublishedAt string
 	UpdatedAt   string
 }
@@ -162,12 +196,13 @@ func (p *Post) TagList() []string {
 	return out
 }
 
-const postCols = `id, slug, title, summary, tags, cover, body_md, body_html, visibility, published_at, updated_at`
+const postCols = `id, slug, title, summary, tags, cover, body_md, body_html, visibility, featured, published_at, updated_at`
+const postColsAliased = `p.id, p.slug, p.title, p.summary, p.tags, p.cover, p.body_md, p.body_html, p.visibility, p.featured, p.published_at, p.updated_at`
 
 func scanPost(row interface{ Scan(...any) error }) (*Post, error) {
 	p := &Post{}
 	err := row.Scan(&p.ID, &p.Slug, &p.Title, &p.Summary, &p.Tags, &p.Cover,
-		&p.BodyMD, &p.BodyHTML, &p.Visibility, &p.PublishedAt, &p.UpdatedAt)
+		&p.BodyMD, &p.BodyHTML, &p.Visibility, &p.Featured, &p.PublishedAt, &p.UpdatedAt)
 	return p, err
 }
 
@@ -278,6 +313,37 @@ func (s *Store) ListPosts(includePrivate bool, tag string, limit int) ([]*Post, 
 	return out, rows.Err()
 }
 
+// ListFeaturedPosts 优先返回后台手动精选的文章，其余按浏览量和发布时间补足。
+func (s *Store) ListFeaturedPosts(limit int) ([]*Post, error) {
+	q := `SELECT ` + postColsAliased + `
+		FROM posts p
+		LEFT JOIN (
+			SELECT substr(path, 7) AS slug, COUNT(*) AS views
+			FROM page_views
+			WHERE path LIKE '/blog/%'
+			GROUP BY path
+		) v ON v.slug = p.slug
+		WHERE p.visibility='public'
+		ORDER BY p.featured DESC, COALESCE(v.views, 0) DESC, p.published_at DESC, p.id DESC`
+	if limit > 0 {
+		q += fmt.Sprintf(` LIMIT %d`, limit)
+	}
+	rows, err := s.db.Query(q)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var out []*Post
+	for rows.Next() {
+		p, err := scanPost(rows)
+		if err != nil {
+			return nil, err
+		}
+		out = append(out, p)
+	}
+	return out, rows.Err()
+}
+
 func (s *Store) DeletePost(id int64) error {
 	s.db.Exec(`DELETE FROM posts_fts WHERE rowid=?`, id)
 	_, err := s.db.Exec(`DELETE FROM posts WHERE id=?`, id)
@@ -286,6 +352,11 @@ func (s *Store) DeletePost(id int64) error {
 
 func (s *Store) SetVisibility(id int64, v string) error {
 	_, err := s.db.Exec(`UPDATE posts SET visibility=? WHERE id=?`, v, id)
+	return err
+}
+
+func (s *Store) SetFeatured(id int64, featured bool) error {
+	_, err := s.db.Exec(`UPDATE posts SET featured=? WHERE id=?`, featured, id)
 	return err
 }
 

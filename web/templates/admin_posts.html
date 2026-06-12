@@ -11,7 +11,7 @@
       <tbody>
       {{range .Data.Posts}}
       <tr>
-        <td><a href="/blog/{{.Slug}}">{{.Title}}</a><br><span class="dim mono">/blog/{{.Slug}}</span></td>
+        <td><a href="/blog/{{.Slug}}">{{.Title}}</a>{{if .Featured}} <span class="pill">代表工作</span>{{end}}<br><span class="dim mono">/blog/{{.Slug}}</span></td>
         <td class="dim">{{.PublishedAt}}</td>
         <td>
           <form method="post" action="/admin/posts/{{.ID}}/visibility">

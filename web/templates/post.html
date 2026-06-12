@@ -2,9 +2,9 @@
 {{with .Data.Post}}
 <article class="article">
   <header class="pagehead">
-    <p class="crumbs"><a href="/blog">← 返回博客</a></p>
+    <p class="crumbs"><a href="/blog">← <span class="lang-zh">返回博客</span><span class="lang-en">Back to Blog</span></a></p>
     <h1 class="reveal in">{{.Title}}</h1>
-    <p class="dim">{{.PublishedAt}}{{if .UpdatedAt}} · 更新于 {{.UpdatedAt}}{{end}}
+    <p class="dim">{{.PublishedAt}}{{if .UpdatedAt}} · <span class="lang-zh">更新于</span><span class="lang-en">Updated</span> {{.UpdatedAt}}{{end}}
       {{if ne .Visibility "public"}} · <span class="pill">{{.Visibility}}</span>{{end}}</p>
     <div class="tags center">{{range .TagList}}<a class="tag" href="/blog?tag={{.}}">{{.}}</a>{{end}}</div>
   </header>

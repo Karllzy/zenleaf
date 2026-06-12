@@ -21,6 +21,10 @@
         </select>
       </label>
     </div>
+    <label class="checkrow">
+      <input type="checkbox" name="featured" value="1" {{if .Featured}}checked{{end}}>
+      <span>设为代表工作（首页优先展示；未手动精选时按浏览量排序）</span>
+    </label>
     <label>标签（逗号分隔）<input class="input" name="tags" value="{{.Tags}}" placeholder="深度学习, 折腾"></label>
     <label>摘要<input class="input" name="summary" value="{{.Summary}}"></label>
     <label>封面图 URL（可选）<input class="input mono" name="cover" value="{{.Cover}}" placeholder="/media/my-post/cover.jpg"></label>
